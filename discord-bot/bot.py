@@ -46,7 +46,7 @@ async def on_ready() -> None:
 
 
 # ──────────────────────────────────────────────
-# Detecção de promoção de cargos
+# Detecção de promoção e rebaixamento de cargos
 # ──────────────────────────────────────────────
 @bot.event
 async def on_member_update(before: discord.Member, after: discord.Member) -> None:
@@ -56,14 +56,19 @@ async def on_member_update(before: discord.Member, after: discord.Member) -> Non
 
     before_role_ids = {r.id for r in before.roles}
     after_role_ids = {r.id for r in after.roles}
+
     newly_added_ids = after_role_ids - before_role_ids
+    newly_removed_ids = before_role_ids - after_role_ids
 
     for role_id in newly_added_ids:
         if role_id not in MONITORED_ROLES:
             continue
+        await _send_promotion_message(after, MONITORED_ROLES[role_id])
 
-        role_name = MONITORED_ROLES[role_id]
-        await _send_promotion_message(after, role_name)
+    for role_id in newly_removed_ids:
+        if role_id not in MONITORED_ROLES:
+            continue
+        await _send_demotion_message(after, MONITORED_ROLES[role_id])
 
 
 async def _send_promotion_message(member: discord.Member, role_name: str) -> None:
@@ -81,6 +86,23 @@ async def _send_promotion_message(member: discord.Member, role_name: str) -> Non
     )
     await channel.send(message)
     print(f"[PROMOÇÃO] {member.display_name} → {role_name}")
+
+
+async def _send_demotion_message(member: discord.Member, role_name: str) -> None:
+    """Envia a mensagem de rebaixamento no canal de avisos."""
+    channel = member.guild.get_channel(ANNOUNCEMENTS_CHANNEL_ID)
+    if channel is None:
+        print(
+            f"[ERRO] Canal de avisos {ANNOUNCEMENTS_CHANNEL_ID} não encontrado no servidor."
+        )
+        return
+
+    message = (
+        f"📉 Rebaixamento Detectado! O membro {member.mention} perdeu o cargo "
+        f"**{role_name}**! 😔"
+    )
+    await channel.send(message)
+    print(f"[REBAIXAMENTO] {member.display_name} ← {role_name}")
 
 
 # ──────────────────────────────────────────────
