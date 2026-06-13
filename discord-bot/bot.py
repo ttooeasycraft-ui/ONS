@@ -356,6 +356,43 @@ async def _send_demotion_message(member: discord.Member, role_name: str) -> None
 
 
 # ──────────────────────────────────────────────
+# Comando !aviso — envia aviso de inatividade
+# ──────────────────────────────────────────────
+AVISO_CHANNEL_ID = 1500348383842537576
+
+AVISO_TEXTO = (
+    "📢 ONLINE | AVISO IMPORTANTE\n\n"
+    "👀 Galera, estamos notando que a ÚNICA pessoa aparecendo ONLINE no servidor é o próprio dono!\n\n"
+    "Todo mundo sumiu do nada e a gente precisa saber o que tá acontecendo! 🤔\n\n"
+    "❓ Você saiu do servidor?\n"
+    "❓ Ficou offline de propósito?\n"
+    "❓ Tá com algum problema?\n\n"
+    "➡️ Seja qual for o motivo, vai lá no <#1500349217523240970> e explica a situação!\n\n"
+    "⚠️ Precisamos de todo mundo ATIVO para manter o servidor vivo!\n\n"
+    "— Staff ONLINE 🔔\n\n"
+    "||@everyone||"
+)
+
+
+@bot.command(name="aviso")
+@commands.has_permissions(administrator=True)
+async def cmd_aviso(ctx: commands.Context) -> None:
+    channel = bot.get_channel(AVISO_CHANNEL_ID)
+    if channel is None:
+        await ctx.reply("❌ Canal não encontrado.", mention_author=False)
+        return
+    await channel.send(AVISO_TEXTO)
+    await ctx.reply("✅ Aviso enviado!", mention_author=False)
+    print(f"[AVISO] Enviado por {ctx.author} no canal {AVISO_CHANNEL_ID}")
+
+
+@cmd_aviso.error
+async def cmd_aviso_error(ctx: commands.Context, error: Exception) -> None:
+    if isinstance(error, commands.MissingPermissions):
+        await ctx.reply("❌ Só admins podem usar esse comando.", mention_author=False)
+
+
+# ──────────────────────────────────────────────
 # Webhook — recebe inscrições do Google Forms
 # ──────────────────────────────────────────────
 async def handle_forms_webhook(request: web.Request) -> web.Response:
