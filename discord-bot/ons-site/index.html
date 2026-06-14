@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Clan ON — Factions Matrix</title>
+  <meta name="description" content="Site oficial do Clan ON no servidor Factions Matrix. Hierarquia, regras e área exclusiva para membros." />
+  <meta property="og:title" content="Clan ON — Factions Matrix" />
+  <meta property="og:description" content="Site oficial do Clan ON — Factions Matrix. Hierarquia, regras e área exclusiva." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #07080d;
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,8,13,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #1a1f2e;
+      padding: 0 32px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 800; color: #22c55e;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: #f1f5f9; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: #64748b; transition: color .2s; }
+    .nav-links a:hover { color: #22c55e; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 88vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 80px 24px; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(34,197,94,.1) 0%, transparent 65%),
+        radial-gradient(ellipse 600px 400px at 80% 110%, rgba(245,158,11,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
+      border-radius: 99px; padding: 6px 16px;
+      font-size: 13px; font-weight: 600; color: #22c55e; margin-bottom: 28px;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero h1 {
+      font-size: clamp(56px, 10vw, 110px); font-weight: 800;
+      line-height: .95; letter-spacing: -3px; margin-bottom: 20px;
+    }
+    .hero h1 .hl { color: #22c55e; }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 19px); color: #475569;
+      max-width: 480px; line-height: 1.65; margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; border: none; transition: all .2s; }
+    .btn-green { background: #22c55e; color: #07080d; }
+    .btn-green:hover { background: #16a34a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,.3); }
+    .btn-outline { background: transparent; color: #e2e8f0; border: 1px solid #1f2937; }
+    .btn-outline:hover { background: #111827; border-color: #374151; }
+
+    /* ── IP BAR ── */
+    .ip-bar {
+      background: #0a0b11; border-top: 1px solid #1a1f2e; border-bottom: 1px solid #1a1f2e;
+      padding: 20px 32px;
+      display: flex; align-items: center; justify-content: center; gap: 56px; flex-wrap: wrap;
+    }
+    .ip-item { display: flex; align-items: center; gap: 14px; }
+    .ip-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.18);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+    }
+    .ip-label { font-size: 10px; color: #475569; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
+    .ip-value { font-size: 15px; font-weight: 700; color: #f1f5f9; font-family: monospace; }
+
+    /* ── SECTIONS ── */
+    .section { max-width: 1100px; margin: 0 auto; padding: 88px 24px; }
+    .section-alt { background: #0a0b11; }
+    .section-alt .section { max-width: 1100px; margin: 0 auto; padding: 88px 24px; }
+    .slabel { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #22c55e; margin-bottom: 10px; }
+    .stitle { font-size: clamp(28px,4vw,40px); font-weight: 800; color: #f1f5f9; letter-spacing: -1px; margin-bottom: 14px; }
+    .sdesc { font-size: 15px; color: #475569; max-width: 560px; line-height: 1.75; margin-bottom: 48px; }
+
+    /* ── SOBRE CARDS ── */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; }
+    .card {
+      background: #0d1117; border: 1px solid #1a1f2e; border-radius: 12px; padding: 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(34,197,94,.3); transform: translateY(-2px); }
+    .card-icon { font-size: 28px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
+    .card-desc { font-size: 13px; color: #475569; line-height: 1.65; }
+
+    /* ── HIERARQUIA ── */
+    .ranks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap: 10px; }
+    .rank-card {
+      background: #0d1117; border: 1px solid #1a1f2e; border-radius: 10px;
+      padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+      transition: transform .2s;
+    }
+    .rank-card:hover { transform: translateY(-2px); }
+    .rank-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .rank-name { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+    .rank-level { font-size: 11px; color: #475569; margin-top: 2px; }
+
+    /* ── REGRAS ── */
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 10px; }
+    .rule-item {
+      background: #0d1117; border: 1px solid #1a1f2e; border-radius: 10px;
+      padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px;
+    }
+    .rule-num {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.2);
+      color: #22c55e; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .rule-text { font-size: 13px; color: #64748b; line-height: 1.55; }
+    .rule-text strong { color: #cbd5e1; display: block; margin-bottom: 2px; font-size: 14px; }
+
+    /* ── PUNIÇÕES ── */
+    .punish-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; margin-top: 32px; }
+    .punish-item {
+      background: rgba(239,68,68,.06); border: 1px solid rgba(239,68,68,.15);
+      border-radius: 10px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .punish-icon { font-size: 20px; }
+    .punish-text { font-size: 13px; color: #94a3b8; }
+    .punish-text strong { color: #fca5a5; display: block; }
+
+    /* ── ACESSO ── */
+    .access-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .access-info h3 { font-size: 20px; font-weight: 700; color: #f1f5f9; margin-bottom: 12px; }
+    .access-info p { font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 16px; }
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .steps li {
+      background: #0d1117; border: 1px solid #1a1f2e; border-radius: 10px;
+      padding: 12px 16px; font-size: 13px; color: #94a3b8;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .steps li .step-n {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.2);
+      color: #22c55e; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .access-portal {
+      background: #0d1117; border: 1px solid #1a1f2e; border-radius: 14px; padding: 32px;
+    }
+    .access-portal h3 { font-size: 18px; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
+    .access-portal p { font-size: 13px; color: #475569; margin-bottom: 20px; line-height: 1.65; }
+    .input-row { display: flex; gap: 10px; }
+    .id-input {
+      flex: 1; background: #111827; border: 1px solid #1f2937; border-radius: 9px;
+      padding: 12px 14px; font-size: 13px; color: #f1f5f9; font-family: monospace;
+      outline: none; transition: border-color .2s; min-width: 0;
+    }
+    .id-input:focus { border-color: #22c55e; }
+    .id-input::placeholder { color: #374151; }
+    .access-result { margin-top: 18px; display: none; }
+    .access-result.show { display: block; }
+    .rbox { border-radius: 12px; padding: 18px 20px; }
+    .rbox.err  { background: rgba(239,68,68,.07);  border: 1px solid rgba(239,68,68,.2); }
+    .rbox.warn { background: rgba(245,158,11,.07); border: 1px solid rgba(245,158,11,.2); }
+    .rbox.ok   { background: rgba(34,197,94,.07);  border: 1px solid rgba(34,197,94,.2); }
+    .rbox.wait { background: rgba(99,102,241,.07); border: 1px solid rgba(99,102,241,.2); }
+    .rbox-icon { font-size: 28px; margin-bottom: 6px; }
+    .rbox-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .rbox.err  .rbox-title { color: #f87171; }
+    .rbox.warn .rbox-title { color: #fbbf24; }
+    .rbox.ok   .rbox-title { color: #4ade80; }
+    .rbox.wait .rbox-title { color: #a5b4fc; }
+    .rbox-desc { font-size: 13px; color: #64748b; }
+    .countdown { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .cd-unit {
+      background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.2);
+      border-radius: 9px; padding: 10px 14px; text-align: center; min-width: 64px;
+    }
+    .cd-num {
+      font-size: 26px; font-weight: 800; color: #a5b4fc;
+      font-variant-numeric: tabular-nums; font-family: monospace; line-height: 1;
+    }
+    .cd-lbl { font-size: 9px; color: #475569; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #1a1f2e; padding: 36px 24px; text-align: center;
+    }
+    .footer-logo { font-size: 18px; font-weight: 800; color: #22c55e; margin-bottom: 8px; }
+    .footer-logo span { color: #f1f5f9; }
+    .footer-sub { font-size: 12px; color: #1f2937; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .ip-bar { gap: 24px; padding: 18px; }
+      .access-wrap { grid-template-columns: 1fr; }
+      .input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-logo">⚔️ Clan <span>ON</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#hierarquia">Hierarquia</a></li>
+    <li><a href="#regras">Regras</a></li>
+    <li><a href="#acesso">Área Exclusiva</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-badge">Factions Matrix &nbsp;·&nbsp; Oficial</div>
+  <h1>Clan <span class="hl">ON</span></h1>
+  <p class="hero-sub">A facção ONLINE no servidor Factions Matrix. Organização, força e disciplina — sempre online.</p>
+  <div class="hero-actions">
+    <a href="#acesso" class="btn btn-green">🔒 Área Exclusiva</a>
+    <a href="#sobre" class="btn btn-outline">Saiba mais</a>
+  </div>
+</div>
+
+<!-- ── IP BAR ── -->
+<div class="ip-bar">
+  <div class="ip-item">
+    <div class="ip-icon">🌐</div>
+    <div>
+      <div class="ip-label">IP do Servidor</div>
+      <div class="ip-value">factionsmatrix.com</div>
+    </div>
+  </div>
+  <div class="ip-item">
+    <div class="ip-icon">🎮</div>
+    <div>
+      <div class="ip-label">Versão</div>
+      <div class="ip-value">1.21.1</div>
+    </div>
+  </div>
+  <div class="ip-item">
+    <div class="ip-icon">⚔️</div>
+    <div>
+      <div class="ip-label">Modo</div>
+      <div class="ip-value">Factions</div>
+    </div>
+  </div>
+  <div class="ip-item">
+    <div class="ip-icon">📡</div>
+    <div>
+      <div class="ip-label">Status</div>
+      <div class="ip-value" style="color:#22c55e">● ONLINE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SOBRE ── -->
+<div id="sobre">
+  <div class="section">
+    <div class="slabel">Quem somos</div>
+    <h2 class="stitle">Sobre o Clan ON</h2>
+    <p class="sdesc">Somos a facção ONLINE do Factions Matrix. Nosso objetivo é dominar com organização, lealdade e respeito entre os membros.</p>
+    <div class="grid-4">
+      <div class="card"><div class="card-icon">🏆</div><div class="card-title">Competitivos</div><div class="card-desc">Jogamos para ganhar. Raids, conquistas e rankings sempre em foco — com estratégia e planejamento.</div></div>
+      <div class="card"><div class="card-icon">🤝</div><div class="card-title">Organizados</div><div class="card-desc">Hierarquia clara, regras definidas e comunicação constante. Todo recurso vai para o banco do clã.</div></div>
+      <div class="card"><div class="card-icon">🛡️</div><div class="card-title">Leais</div><div class="card-desc">Zero tolerância para traição, hack ou macro. Queremos membros que levam o jogo a sério.</div></div>
+      <div class="card"><div class="card-icon">📈</div><div class="card-title">Em Crescimento</div><div class="card-desc">Buscamos novos membros comprometidos. Se quer algo sólido, esse é o clã certo.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HIERARQUIA ── -->
+<div id="hierarquia" class="section-alt">
+  <div class="section">
+    <div class="slabel">Cargos</div>
+    <h2 class="stitle">Hierarquia do Clã</h2>
+    <p class="sdesc">Os cargos são conquistados com dedicação e confiança da liderança. Do mais alto ao mais baixo:</p>
+    <div class="ranks-grid">
+      <div class="rank-card"><div class="rank-dot" style="background:#f59e0b"></div><div><div class="rank-name">OWNER</div><div class="rank-level">Nível 1 — Líder Máximo</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#fb923c"></div><div><div class="rank-name">SUB OWNER</div><div class="rank-level">Nível 2</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#a855f7"></div><div><div class="rank-name">CEO</div><div class="rank-level">Nível 3</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#3b82f6"></div><div><div class="rank-name">ADMIN</div><div class="rank-level">Nível 4</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#06b6d4"></div><div><div class="rank-name">MODERADOR</div><div class="rank-level">Nível 5</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#22c55e"></div><div><div class="rank-name">AJUDANTE</div><div class="rank-level">Nível 6</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#84cc16"></div><div><div class="rank-name">Líder de Divisão</div><div class="rank-level">Nível 7</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#4ade80"></div><div><div class="rank-name">Sub Líder de Divisão</div><div class="rank-level">Nível 8</div></div></div>
+      <div class="rank-card"><div class="rank-dot" style="background:#94a3b8"></div><div><div class="rank-name">APRENDIZ</div><div class="rank-level">Nível 9 — Entrada</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── REGRAS ── -->
+<div id="regras">
+  <div class="section">
+    <div class="slabel">Normas</div>
+    <h2 class="stitle">Regras do Clã</h2>
+    <p class="sdesc">Descumprir as regras pode resultar em punições sem aviso prévio. Siga-as para garantir uma experiência positiva para todos.</p>
+    <div class="rules-grid">
+      <div class="rule-item"><div class="rule-num">1</div><div class="rule-text"><strong>Coloque ON ao entrar, OFF ao sair</strong>Mantenha o status atualizado. Obrigatório.</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div class="rule-text"><strong>Print na entrada e saída</strong>Mostre seus recursos e inventário sempre.</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div class="rule-text"><strong>Recursos vão pro banco</strong>Tudo farmado vai ao banco antes de qualquer gasto.</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div class="rule-text"><strong>Sem gasto sem autorização</strong>Nada de upar conta sem ok do líder.</div></div>
+      <div class="rule-item"><div class="rule-num">5</div><div class="rule-text"><strong>Sem AFK</strong>Se for sair, mesmo por pouco, deslogue.</div></div>
+      <div class="rule-item"><div class="rule-num">6</div><div class="rule-text"><strong>Sem Hack ou Macro</strong>Uso resulta em expulsão imediata e denúncia.</div></div>
+      <div class="rule-item"><div class="rule-num">7</div><div class="rule-text"><strong>Sem brigas no chat</strong>Discussões no privado. Treta não é tolerada.</div></div>
+      <div class="rule-item"><div class="rule-num">8</div><div class="rule-text"><strong>Use os canais corretamente</strong>Cada canal tem seu propósito.</div></div>
+      <div class="rule-item"><div class="rule-num">9</div><div class="rule-text"><strong>Respeite a base</strong>Não modifique sem autorização do líder.</div></div>
+      <div class="rule-item"><div class="rule-num">10</div><div class="rule-text"><strong>Raids só com autorização</strong>Nenhum raid sem ordem do líder.</div></div>
+      <div class="rule-item"><div class="rule-num">11</div><div class="rule-text"><strong>Loot vai para o clã</strong>Todo loot de raid direto para o banco.</div></div>
+      <div class="rule-item"><div class="rule-num">12</div><div class="rule-text"><strong>Não abandone territórios</strong>Avise antes de sair e abandonar território.</div></div>
+    </div>
+    <div class="punish-grid">
+      <div class="punish-item"><div class="punish-icon">1️⃣</div><div class="punish-text"><strong>Advertência</strong>1ª infração leve</div></div>
+      <div class="punish-item"><div class="punish-icon">2️⃣</div><div class="punish-text"><strong>Suspensão temporária</strong>Reincidência</div></div>
+      <div class="punish-item"><div class="punish-icon">3️⃣</div><div class="punish-text"><strong>1 dia sem jogar</strong>Brigas no chat</div></div>
+      <div class="punish-item"><div class="punish-icon">4️⃣</div><div class="punish-text"><strong>Expulsão</strong>Hack / Roubo</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ACESSO EXCLUSIVO ── -->
+<div id="acesso" class="section-alt">
+  <div class="section">
+    <div class="slabel">Membros</div>
+    <h2 class="stitle">Área Exclusiva</h2>
+    <p class="sdesc">Para acessar a área exclusiva você precisa ter preenchido o formulário de inscrição e aguardar 7 dias como membro ativo.</p>
+    <div class="access-wrap">
+      <div class="access-info">
+        <h3>Como funciona?</h3>
+        <p>O acesso é liberado automaticamente após 7 dias da sua inscrição — desde que você continue no servidor do clã.</p>
+        <ul class="steps">
+          <li><span class="step-n">1</span>Preencha o formulário de inscrição com seu ID do Discord</li>
+          <li><span class="step-n">2</span>Entre no servidor Discord do Clan ON</li>
+          <li><span class="step-n">3</span>Aguarde 7 dias como membro ativo</li>
+          <li><span class="step-n">4</span>Digite seu ID aqui e o acesso será liberado</li>
+        </ul>
+        <br/>
+        <p style="font-size:12px; color:#374151;">💡 Para encontrar seu ID do Discord: Configurações → Avançado → ative <strong>Modo Desenvolvedor</strong>, depois clique com botão direito no seu nome → Copiar ID.</p>
+      </div>
+      <div class="access-portal">
+        <h3>🔒 Verificar acesso</h3>
+        <p>Digite seu ID do Discord (17–19 dígitos numéricos).</p>
+        <div class="input-row">
+          <input class="id-input" id="discordIdInput" type="text" placeholder="Ex: 123456789012345678" maxlength="20" />
+          <button class="btn btn-green" id="verifyBtn" onclick="verificar()">Verificar</button>
+        </div>
+        <div id="accessResult" class="access-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">⚔️ Clan <span>ON</span></div>
+  <p class="footer-sub">Clan ON ⚊ todos as Regras devem ser levadas a sério! &nbsp;·&nbsp; Factions Matrix</p>
+</footer>
+
+<script>
+const API = 'https://worker-production-e527.up.railway.app';
+let cdInterval = null;
+
+async function verificar() {
+  const inp = document.getElementById('discordIdInput');
+  const res = document.getElementById('accessResult');
+  const btn = document.getElementById('verifyBtn');
+  const id  = inp.value.trim();
+
+  if (!id || !/^\d{17,19}$/.test(id)) {
+    show('err','❌','ID inválido','O ID do Discord deve ter entre 17 e 19 dígitos numéricos. Ative o Modo Desenvolvedor no Discord para encontrá-lo.');
+    return;
+  }
+
+  btn.textContent = '...'; btn.disabled = true;
+  if (cdInterval) { clearInterval(cdInterval); cdInterval = null; }
+
+  try {
+    const r = await fetch(`${API}/verify/${id}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+
+    if (!d.registered) {
+      show('err','📝','Não encontrado','Seu ID não foi registrado. Preencha o formulário de inscrição primeiro e tente novamente.');
+      return;
+    }
+    if (!d.member) {
+      show('warn','🚫','Fora do servidor','Você saiu do servidor do clã. O acesso é bloqueado automaticamente. Volte ao servidor para reativar.');
+      return;
+    }
+
+    const from  = new Date(d.registered_at);
+    const until = new Date(from.getTime() + 7*24*60*60*1000);
+    const now   = new Date();
+
+    if (now >= until) {
+      show('ok','✅',`Acesso liberado, ${d.nick || 'membro'}!`,'Você completou os 7 dias. Bem-vindo à área exclusiva do Clan ON! ⚔️');
+      return;
+    }
+
+    res.innerHTML = `
+      <div class="rbox wait">
+        <div class="rbox-icon">⏳</div>
+        <div class="rbox-title">Aguardando 7 dias — ${d.nick || 'membro'}</div>
+        <div class="rbox-desc">Seu acesso será liberado automaticamente quando o tempo chegar a zero.</div>
+        <div class="countdown">
+          <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Dias</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Horas</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Min</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Seg</div></div>
+        </div>
+      </div>`;
+    res.classList.add('show');
+
+    function tick() {
+      const diff = until - new Date();
+      if (diff <= 0) { clearInterval(cdInterval); show('ok','✅','Acesso liberado!','Bem-vindo à área exclusiva do Clan ON! ⚔️'); return; }
+      const pad = n => String(n).padStart(2,'0');
+      document.getElementById('cd-d').textContent = pad(Math.floor(diff/86400000));
+      document.getElementById('cd-h').textContent = pad(Math.floor(diff%86400000/3600000));
+      document.getElementById('cd-m').textContent = pad(Math.floor(diff%3600000/60000));
+      document.getElementById('cd-s').textContent = pad(Math.floor(diff%60000/1000));
+    }
+    tick();
+    cdInterval = setInterval(tick, 1000);
+
+  } catch(e) {
+    show('err','⚠️','Erro de conexão','Não foi possível conectar ao servidor. Tente novamente em instantes.');
+  } finally {
+    btn.textContent = 'Verificar'; btn.disabled = false;
+  }
+}
+
+function show(type, icon, title, desc) {
+  const res = document.getElementById('accessResult');
+  res.innerHTML = `<div class="rbox ${type}"><div class="rbox-icon">${icon}</div><div class="rbox-title">${title}</div><div class="rbox-desc">${desc}</div></div>`;
+  res.classList.add('show');
+}
+
+document.getElementById('discordIdInput').addEventListener('keydown', e => { if(e.key==='Enter') verificar(); });
+</script>
+</body>
+</html>
