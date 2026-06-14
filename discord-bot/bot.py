@@ -1,5 +1,6 @@
 import os
 import asyncio
+import datetime
 import json
 import urllib.request
 import urllib.error
@@ -15,6 +16,7 @@ ANNOUNCEMENTS_CHANNEL_ID = 1500348773786849290
 APPLICATIONS_CHANNEL_ID = 1503420729146736731
 VOICE_CHANNEL_ID = 1515534592344588328
 TRUSTED_USER_ID = 1443669292435509260  # pedroeana_33156 — pode mover o bot
+ADMIN_IDS: set[int] = {TRUSTED_USER_ID}   # IDs com acesso ao painel admin do site
 
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
 
@@ -43,9 +45,26 @@ def _save_registrations() -> None:
         json.dump(form_registrations, f, ensure_ascii=False, indent=2)
 
 
+def _verify_discord_token(token: str) -> str | None:
+    """Verifica um token OAuth2 do Discord e retorna o user ID se válido."""
+    req = urllib.request.Request(
+        "https://discord.com/api/users/@me",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "DiscordBot (https://github.com/Rapptz/discord.py, 2.3.2)",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            data = json.loads(r.read())
+            return data.get("id")
+    except Exception:
+        return None
+
+
 CORS_HEADERS = {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
 }
 
@@ -343,6 +362,32 @@ async def _handle_trusted_command(message: discord.Message) -> bool:
             await reply("❌ Uso correto: `limpa ID_DO_CANAL`")
         return True
 
+    # ── Tempo: libera acesso ao site manualmente ──
+    # Uso: tempo ID [nick]  ou  tempo @menção [nick]
+    if texto.startswith("tempo "):
+        partes = message.content.strip().split()
+        if len(partes) >= 2:
+            raw = partes[1].strip("<@!>")
+            if raw.isdigit():
+                target_id = raw
+                nick_arg = " ".join(partes[2:]) if len(partes) > 2 else f"ID {target_id}"
+                # Libera imediatamente: registered_at = agora − 8 dias
+                registered_at = (
+                    discord.utils.utcnow() - datetime.timedelta(days=8)
+                ).isoformat()
+                form_registrations[target_id] = {
+                    "nick": nick_arg,
+                    "registered_at": registered_at,
+                    "manual_grant": True,
+                }
+                _save_registrations()
+                await reply(f"✅ Acesso liberado para `{target_id}` ({nick_arg})!")
+            else:
+                await reply("❌ Uso: `tempo <ID_DO_DISCORD> [nick]`")
+        else:
+            await reply("❌ Uso: `tempo <ID_DO_DISCORD> [nick]`")
+        return True
+
     # ── Ajuda ──
     if texto in ["ajuda", "help", "comandos"]:
         await reply(
@@ -352,6 +397,7 @@ async def _handle_trusted_command(message: discord.Message) -> bool:
             "`ban [ID] [motivo]` — bane um usuário\n"
             "`kick [ID] [motivo]` — kicka um usuário\n"
             "`limpa [ID_CANAL]` — apaga últimas 100 msgs de um canal\n"
+            "`tempo [ID] [nick]` — libera acesso ao site manualmente\n"
         )
         return True
 
@@ -519,6 +565,31 @@ async def on_member_update(before: discord.Member, after: discord.Member) -> Non
             await _send_demotion_message(after, lost_role, new_role)
 
 
+@bot.event
+async def on_member_remove(member: discord.Member) -> None:
+    """Detecta saída de membros em tempo real e notifica no Discord."""
+    if member.guild.id != GUILD_ID:
+        return
+
+    channel = member.guild.get_channel(ANNOUNCEMENTS_CHANNEL_ID)
+    if channel:
+        embed = discord.Embed(
+            description=(
+                f"🚪 **{member.display_name}** (`{member.id}`) **saiu do servidor.**\n"
+                f"O acesso ao site foi bloqueado automaticamente."
+            ),
+            color=0xe74c3c,
+            timestamp=discord.utils.utcnow(),
+        )
+        embed.set_author(
+            name=member.display_name,
+            icon_url=member.display_avatar.url if member.display_avatar else None,
+        )
+        await channel.send(embed=embed)
+
+    print(f"[SAÍDA] {member.display_name} ({member.id}) saiu do servidor.")
+
+
 async def _send_promotion_message(
     member: discord.Member, old_role: str | None, new_role: str
 ) -> None:
@@ -683,6 +754,71 @@ async def handle_verify_options(request: web.Request) -> web.Response:
 
 
 # ──────────────────────────────────────────────
+# Endpoints — painel admin do site
+# ──────────────────────────────────────────────
+async def handle_admin_grant(request: web.Request) -> web.Response:
+    """POST /admin/grant — libera ou ajusta acesso de um membro."""
+    try:
+        data = await request.json()
+    except Exception:
+        return web.json_response({"error": "JSON inválido"}, status=400, headers=CORS_HEADERS)
+
+    discord_token = data.get("discord_token", "")
+    caller_id = await asyncio.to_thread(_verify_discord_token, discord_token)
+    if not caller_id or int(caller_id) not in ADMIN_IDS:
+        return web.json_response({"error": "Não autorizado"}, status=403, headers=CORS_HEADERS)
+
+    target_id    = str(data.get("discord_id", "")).strip()
+    nick         = data.get("nick") or f"ID {target_id}"
+    registered_at = data.get("registered_at")
+
+    if not target_id or not registered_at:
+        return web.json_response(
+            {"error": "discord_id e registered_at são obrigatórios"}, status=400, headers=CORS_HEADERS
+        )
+
+    form_registrations[target_id] = {
+        "nick": nick,
+        "registered_at": registered_at,
+        "manual_grant": True,
+    }
+    _save_registrations()
+    print(f"[ADMIN] Acesso ajustado para {target_id} ({nick}) por admin {caller_id}")
+    return web.json_response({"success": True, "discord_id": target_id}, headers=CORS_HEADERS)
+
+
+async def handle_admin_list(request: web.Request) -> web.Response:
+    """GET /admin/list?token=... — lista todos os registros."""
+    discord_token = request.query.get("token", "")
+    caller_id = await asyncio.to_thread(_verify_discord_token, discord_token)
+    if not caller_id or int(caller_id) not in ADMIN_IDS:
+        return web.json_response({"error": "Não autorizado"}, status=403, headers=CORS_HEADERS)
+
+    guild = bot.get_guild(GUILD_ID)
+    result = []
+    for did, reg in form_registrations.items():
+        is_member = False
+        if guild:
+            try:
+                is_member = guild.get_member(int(did)) is not None
+            except Exception:
+                pass
+        result.append({
+            "discord_id": did,
+            "nick": reg.get("nick", "—"),
+            "registered_at": reg.get("registered_at", ""),
+            "manual_grant": reg.get("manual_grant", False),
+            "member": is_member,
+        })
+
+    return web.json_response(result, headers=CORS_HEADERS)
+
+
+async def handle_admin_options(request: web.Request) -> web.Response:
+    return web.Response(headers=CORS_HEADERS)
+
+
+# ──────────────────────────────────────────────
 # Ponto de entrada
 # ──────────────────────────────────────────────
 async def _main() -> None:
@@ -702,6 +838,10 @@ async def _main() -> None:
     app.router.add_post("/webhook/forms", handle_forms_webhook)
     app.router.add_get("/verify/{discord_id}", handle_verify)
     app.router.add_route("OPTIONS", "/verify/{discord_id}", handle_verify_options)
+    app.router.add_post("/admin/grant", handle_admin_grant)
+    app.router.add_get("/admin/list", handle_admin_list)
+    app.router.add_route("OPTIONS", "/admin/grant", handle_admin_options)
+    app.router.add_route("OPTIONS", "/admin/list", handle_admin_options)
     app.router.add_get("/health", lambda r: web.Response(text="OK"))
 
     runner = web.AppRunner(app)
@@ -709,8 +849,10 @@ async def _main() -> None:
     site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
     print(f"[OK] Servidor webhook rodando na porta {port}")
-    print(f"[OK]   POST /webhook/forms  — recebe inscrições do Google Forms")
-    print(f"[OK]   GET  /verify/{{id}}    — verifica acesso para o site")
+    print(f"[OK]   POST /webhook/forms   — inscrições do Google Forms")
+    print(f"[OK]   GET  /verify/{{id}}     — verifica acesso (site)")
+    print(f"[OK]   POST /admin/grant     — painel admin: ajusta acesso")
+    print(f"[OK]   GET  /admin/list      — painel admin: lista membros")
 
     await bot.start(token)
 
