@@ -2,9 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ONS — Clan ON</title>
-  <meta name="description" content="Site oficial do Clan ON — Factions Matrix. Área exclusiva para membros." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,142 +12,113 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: #07080d; color: #e2e8f0; min-height: 100vh; overflow-x: hidden; }
     a { text-decoration: none; color: inherit; }
-    button { font-family: inherit; cursor: pointer; }
+    button, input { font-family: inherit; }
 
-    /* ── UTILS ── */
-    .hide { display: none !important; }
     .view { display: none; }
+    #v-gate { display: flex; }
 
-    /* ── BTN ── */
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; border: none; transition: all .18s; }
-    .btn-green { background: #22c55e; color: #07080d; }
-    .btn-green:hover { background: #16a34a; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34,197,94,.3); }
-    .btn-discord { background: #5865f2; color: #fff; font-size: 15px; padding: 14px 28px; border-radius: 12px; }
-    .btn-discord:hover { background: #4752c4; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(88,101,242,.4); }
-    .btn-outline { background: transparent; color: #e2e8f0; border: 1px solid #1f2937; }
-    .btn-outline:hover { background: #111827; border-color: #374151; }
-    .btn-danger { background: rgba(239,68,68,.1); color: #f87171; border: 1px solid rgba(239,68,68,.2); }
-    .btn-danger:hover { background: rgba(239,68,68,.2); }
-    .btn-sm { padding: 8px 14px; font-size: 12px; border-radius: 8px; }
-
-    /* ════════════════════════════════════════════
-       LANDING PAGE
-    ════════════════════════════════════════════ */
-    #v-landing { display: block; }
-
-    /* navbar */
-    .land-nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(7,8,13,.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid #1a1f2e;
-      padding: 0 32px; height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
+    /* ════════════════════════════════════════
+       GATE — única coisa que aparece antes do login
+    ════════════════════════════════════════ */
+    #v-gate {
+      min-height: 100vh;
+      flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      background: radial-gradient(ellipse 800px 400px at 50% -10%, rgba(34,197,94,.08) 0%, transparent 60%);
     }
-    .land-logo { font-size: 20px; font-weight: 800; color: #22c55e; display: flex; align-items: center; gap: 8px; }
-    .land-logo span { color: #f1f5f9; }
-    .land-nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
-    .land-nav-links a { font-size: 14px; font-weight: 500; color: #64748b; transition: color .2s; }
-    .land-nav-links a:hover { color: #22c55e; }
+    .gate-logo { font-size: 52px; font-weight: 800; color: #22c55e; letter-spacing: -2px; margin-bottom: 6px; }
+    .gate-logo span { color: #f1f5f9; }
+    .gate-sub { font-size: 14px; color: #475569; margin-bottom: 48px; }
 
-    /* hero */
-    .hero {
-      position: relative; min-height: 88vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 80px 24px; overflow: hidden;
+    .gate-box {
+      background: #0d1117; border: 1px solid #1a1f2e;
+      border-radius: 18px; padding: 36px 40px; max-width: 400px; width: 100%;
     }
-    .hero::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse 900px 500px at 50% -5%, rgba(34,197,94,.1) 0%, transparent 65%),
-        radial-gradient(ellipse 600px 400px at 80% 110%, rgba(88,101,242,.06) 0%, transparent 60%);
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
-      border-radius: 99px; padding: 6px 16px; font-size: 13px; font-weight: 600;
-      color: #22c55e; margin-bottom: 28px;
-    }
-    .hero-badge::before { content: '●'; font-size: 8px; animation: blink 2s infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-    .hero h1 { font-size: clamp(60px,10vw,110px); font-weight: 800; line-height: .95; letter-spacing: -3px; margin-bottom: 20px; }
-    .hero h1 .hl { color: #22c55e; }
-    .hero-sub { font-size: clamp(16px,2.5vw,19px); color: #475569; max-width: 480px; line-height: 1.65; margin-bottom: 48px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .gate-box-title { font-size: 17px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+    .gate-box-desc  { font-size: 13px; color: #475569; margin-bottom: 28px; line-height: 1.5; }
 
-    /* ip bar */
-    .ip-bar {
-      background: #0a0b11; border-top: 1px solid #1a1f2e; border-bottom: 1px solid #1a1f2e;
-      padding: 20px 32px; display: flex; align-items: center; justify-content: center;
-      gap: 56px; flex-wrap: wrap;
+    .btn-discord {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #5865f2; color: #fff; border: none; border-radius: 10px;
+      padding: 13px 20px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer;
+      transition: background .18s, transform .18s;
     }
-    .ip-item { display: flex; align-items: center; gap: 14px; }
-    .ip-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.18); display: flex; align-items: center; justify-content: center; font-size: 19px; }
-    .ip-label { font-size: 10px; color: #475569; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
-    .ip-value { font-size: 15px; font-weight: 700; color: #f1f5f9; font-family: monospace; }
+    .btn-discord:hover { background: #4752c4; transform: translateY(-1px); }
 
-    /* sections */
-    .section { max-width: 1100px; margin: 0 auto; padding: 88px 24px; }
-    .section-alt { background: #0a0b11; }
-    .slabel { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #22c55e; margin-bottom: 10px; }
-    .stitle { font-size: clamp(28px,4vw,40px); font-weight: 800; color: #f1f5f9; letter-spacing: -1px; margin-bottom: 14px; }
-    .sdesc { font-size: 15px; color: #475569; max-width: 560px; line-height: 1.75; margin-bottom: 48px; }
-    .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
-    .card { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 12px; padding: 24px; transition: border-color .2s, transform .2s; }
-    .card:hover { border-color: rgba(34,197,94,.3); transform: translateY(-2px); }
-    .card-icon { font-size: 28px; margin-bottom: 12px; }
-    .card-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
-    .card-desc { font-size: 13px; color: #475569; line-height: 1.65; }
-    .ranks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 10px; }
-    .rank-card { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; transition: transform .2s; }
-    .rank-card:hover { transform: translateY(-2px); }
-    .rank-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .rank-name { font-size: 14px; font-weight: 700; color: #f1f5f9; }
-    .rank-level { font-size: 11px; color: #475569; margin-top: 2px; }
-    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 10px; }
-    .rule-item { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 10px; padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px; }
-    .rule-num { width: 26px; height: 26px; border-radius: 7px; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.2); color: #22c55e; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .rule-text { font-size: 13px; color: #64748b; line-height: 1.55; }
-    .rule-text strong { color: #cbd5e1; display: block; margin-bottom: 2px; font-size: 14px; }
-    footer { border-top: 1px solid #1a1f2e; padding: 36px 24px; text-align: center; }
-    .footer-logo { font-size: 18px; font-weight: 800; color: #22c55e; margin-bottom: 6px; }
-    .footer-logo span { color: #f1f5f9; }
-    .footer-sub { font-size: 12px; color: #1f2937; }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #1a1f2e; }
+    .divider span { font-size: 11px; color: #374151; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
 
-    /* ════════════════════════════════════════════
-       INTERMEDIATE VIEWS (loading, denied, waiting)
-    ════════════════════════════════════════════ */
+    .id-input-wrap { display: flex; gap: 8px; }
+    .id-input {
+      flex: 1; background: #111827; border: 1px solid #1f2937;
+      border-radius: 9px; padding: 12px 14px; font-size: 13px; color: #f1f5f9;
+      outline: none; transition: border-color .2s; font-family: monospace;
+    }
+    .id-input:focus { border-color: #22c55e; }
+    .id-input::placeholder { color: #374151; }
+    .btn-verify {
+      background: #22c55e; color: #07080d; border: none; border-radius: 9px;
+      padding: 12px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: background .18s, transform .18s; white-space: nowrap;
+    }
+    .btn-verify:hover { background: #16a34a; transform: translateY(-1px); }
+    .id-hint { font-size: 11px; color: #1f2937; margin-top: 8px; }
+
+    /* ════════════════════════════════════════
+       LOADING / INTERMEDIATE
+    ════════════════════════════════════════ */
     .center-view {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 24px; background: #07080d;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 24px; text-align: center;
     }
-    .center-card { max-width: 480px; width: 100%; text-align: center; }
-    .spinner { width: 48px; height: 48px; border: 3px solid #1f2937; border-top-color: #22c55e; border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 24px; }
+    .spinner {
+      width: 44px; height: 44px; border: 3px solid #1f2937;
+      border-top-color: #22c55e; border-radius: 50%;
+      animation: spin .7s linear infinite; margin-bottom: 20px;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .rbox { border-radius: 14px; padding: 28px; text-align: center; }
+    .load-text { font-size: 14px; color: #475569; }
+
+    /* ════════════════════════════════════════
+       RESULT BOXES (denied / waiting)
+    ════════════════════════════════════════ */
+    .rbox {
+      border-radius: 14px; padding: 28px 32px; max-width: 460px; width: 100%;
+      text-align: center;
+    }
     .rbox.err  { background: rgba(239,68,68,.07);  border: 1px solid rgba(239,68,68,.2); }
     .rbox.warn { background: rgba(245,158,11,.07); border: 1px solid rgba(245,158,11,.2); }
     .rbox.ok   { background: rgba(34,197,94,.07);  border: 1px solid rgba(34,197,94,.2); }
     .rbox.wait { background: rgba(99,102,241,.07); border: 1px solid rgba(99,102,241,.2); }
-    .rbox-icon { font-size: 48px; margin-bottom: 12px; }
+    .rbox-icon  { font-size: 48px; margin-bottom: 12px; }
     .rbox-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
     .rbox.err  .rbox-title { color: #f87171; }
     .rbox.warn .rbox-title { color: #fbbf24; }
     .rbox.ok   .rbox-title { color: #4ade80; }
     .rbox.wait .rbox-title { color: #a5b4fc; }
     .rbox-desc { font-size: 14px; color: #64748b; line-height: 1.65; margin-bottom: 20px; }
-    .countdown { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
-    .cd-unit { background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.2); border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 70px; }
-    .cd-num { font-size: 30px; font-weight: 800; color: #a5b4fc; font-variant-numeric: tabular-nums; font-family: monospace; line-height: 1; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid #1f2937; border-radius: 8px;
+      padding: 8px 16px; font-size: 13px; color: #64748b; cursor: pointer;
+      transition: all .18s;
+    }
+    .btn-back:hover { border-color: #374151; color: #94a3b8; }
+
+    .countdown { display: flex; gap: 10px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+    .cd-unit { background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.2); border-radius: 10px; padding: 12px 16px; min-width: 70px; text-align: center; }
+    .cd-num { font-size: 30px; font-weight: 800; color: #a5b4fc; font-family: monospace; line-height: 1; font-variant-numeric: tabular-nums; }
     .cd-lbl { font-size: 9px; color: #475569; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
 
-    /* ════════════════════════════════════════════
+    /* ════════════════════════════════════════
        DASHBOARD — FactWiki style
-    ════════════════════════════════════════════ */
-    #v-dash { display: flex; min-height: 100vh; background: #07080d; }
+    ════════════════════════════════════════ */
+    #v-dash { display: flex; min-height: 100vh; }
 
     /* Sidebar */
     #sidebar {
-      width: 200px; flex-shrink: 0;
+      width: 196px; flex-shrink: 0;
       background: #0a0c10; border-right: 1px solid #111827;
       display: flex; flex-direction: column;
       position: sticky; top: 0; height: 100vh; overflow-y: auto;
@@ -157,354 +127,278 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 16px 14px; border-bottom: 1px solid #111827;
     }
-    .sb-logo-box {
-      display: flex; align-items: center; gap: 8px;
-    }
     .sb-logo-badge {
       background: #22c55e; color: #07080d;
-      font-size: 12px; font-weight: 800;
+      font-size: 11px; font-weight: 800;
       width: 32px; height: 32px; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
     }
-    .sb-logo-name { font-size: 14px; font-weight: 800; color: #f1f5f9; }
-    .sb-gear { color: #374151; font-size: 16px; cursor: pointer; transition: color .2s; }
+    .sb-logo-name { font-size: 14px; font-weight: 800; color: #f1f5f9; margin-left: 8px; }
+    .sb-gear { color: #374151; font-size: 15px; cursor: pointer; transition: color .2s; }
     .sb-gear:hover { color: #22c55e; }
 
-    /* User card in sidebar */
     .sb-user {
-      display: flex; align-items: center; gap: 10px;
-      padding: 12px 14px; border-bottom: 1px solid #111827;
+      display: flex; align-items: center; gap: 9px;
+      padding: 11px 14px; border-bottom: 1px solid #111827;
     }
-    .sb-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #22c55e; }
+    .sb-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid #22c55e; }
     .sb-username { font-size: 13px; font-weight: 700; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sb-status { font-size: 10px; color: #22c55e; }
 
-    /* Nav */
-    .sb-nav { flex: 1; padding: 12px 0; }
+    .sb-nav { flex: 1; padding: 10px 0; }
     .sb-section { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #374151; padding: 12px 14px 4px; }
     .sb-link {
       display: flex; align-items: center; gap: 8px;
-      padding: 8px 14px; font-size: 13px; font-weight: 500;
-      color: #64748b; cursor: pointer; transition: all .15s;
-      border-left: 2px solid transparent;
+      padding: 8px 14px; font-size: 13px; font-weight: 500; color: #64748b;
+      cursor: pointer; transition: all .15s; border-left: 2px solid transparent;
     }
     .sb-link:hover { color: #cbd5e1; background: rgba(255,255,255,.03); }
     .sb-link.active { color: #22c55e; background: rgba(34,197,94,.06); border-left-color: #22c55e; }
-    .sb-link .sb-icon { width: 16px; text-align: center; font-size: 14px; }
+    .sb-icon { width: 16px; text-align: center; font-size: 14px; }
     .sb-bottom { padding: 12px 14px; border-top: 1px solid #111827; }
     .sb-logout { font-size: 12px; color: #374151; cursor: pointer; transition: color .2s; }
     .sb-logout:hover { color: #f87171; }
 
-    /* Main content */
+    /* Main */
     #dash-main { flex: 1; min-width: 0; overflow-y: auto; }
-    .dash-page { display: none; padding: 32px; max-width: 900px; }
-    .page-title { font-size: 24px; font-weight: 800; color: #f1f5f9; margin-bottom: 6px; letter-spacing: -.5px; }
-    .page-sub { font-size: 14px; color: #475569; margin-bottom: 28px; }
-    .page-divider { height: 1px; background: #111827; margin: 24px 0; }
+    .dash-page { display: none; padding: 32px; max-width: 860px; }
+    .page-title { font-size: 22px; font-weight: 800; color: #f1f5f9; margin-bottom: 4px; letter-spacing: -.5px; }
+    .page-sub   { font-size: 14px; color: #475569; margin-bottom: 24px; }
+    .page-div   { height: 1px; background: #111827; margin: 24px 0; }
 
-    /* Welcome card */
     .welcome-card {
-      background: linear-gradient(135deg, rgba(34,197,94,.1) 0%, rgba(7,8,13,0) 60%);
-      border: 1px solid rgba(34,197,94,.2); border-radius: 14px;
-      padding: 28px; margin-bottom: 20px;
-      display: flex; align-items: center; gap: 20px;
+      background: linear-gradient(135deg, rgba(34,197,94,.08) 0%, transparent 55%);
+      border: 1px solid rgba(34,197,94,.18); border-radius: 14px;
+      padding: 24px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 18px;
     }
-    .welcome-avatar { width: 60px; height: 60px; border-radius: 50%; border: 3px solid #22c55e; object-fit: cover; }
-    .welcome-text h2 { font-size: 22px; font-weight: 800; color: #f1f5f9; margin-bottom: 4px; }
-    .welcome-text p { font-size: 14px; color: #64748b; }
-    .access-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25); border-radius: 99px; padding: 4px 12px; font-size: 12px; font-weight: 700; color: #22c55e; margin-top: 8px; }
+    .wc-avatar { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #22c55e; object-fit: cover; }
+    .wc-name { font-size: 20px; font-weight: 800; color: #f1f5f9; margin-bottom: 4px; }
+    .wc-sub  { font-size: 13px; color: #64748b; }
+    .access-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.22); border-radius: 99px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #22c55e; margin-top: 7px; }
 
-    /* Info cards row */
-    .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 12px; margin-bottom: 20px; }
-    .info-card { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 10px; padding: 16px; }
-    .info-card-label { font-size: 10px; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
-    .info-card-value { font-size: 16px; font-weight: 700; color: #f1f5f9; font-family: monospace; }
-    .info-card-value.green { color: #22c55e; }
+    .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 10px; margin-bottom: 18px; }
+    .info-card { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 9px; padding: 14px; }
+    .ic-label { font-size: 10px; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 5px; }
+    .ic-val   { font-size: 15px; font-weight: 700; color: #f1f5f9; font-family: monospace; }
+    .ic-val.g { color: #22c55e; }
 
-    /* Tip box */
-    .tip-box { background: rgba(245,158,11,.06); border: 1px solid rgba(245,158,11,.15); border-radius: 10px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px; }
-    .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-    .tip-text { font-size: 13px; color: #94a3b8; line-height: 1.55; }
-    .tip-text strong { color: #fbbf24; }
+    .tip-box { background: rgba(245,158,11,.05); border: 1px solid rgba(245,158,11,.13); border-radius: 9px; padding: 13px 16px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; }
+    .tip-ico { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .tip-txt { font-size: 13px; color: #94a3b8; line-height: 1.55; }
+    .tip-txt strong { color: #fbbf24; }
 
-    /* Quick links */
-    .qlinks { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-    .qlink { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 9px; padding: 10px 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #94a3b8; transition: all .2s; }
+    .qlinks { display: flex; gap: 9px; flex-wrap: wrap; }
+    .qlink { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 8px; padding: 9px 14px; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #94a3b8; cursor: pointer; transition: all .18s; }
     .qlink:hover { border-color: #22c55e; color: #22c55e; }
 
-    /* ── ADMIN PANEL ── */
-    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .admin-box { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 12px; padding: 24px; }
-    .admin-box h3 { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
-    .admin-box p { font-size: 13px; color: #475569; margin-bottom: 18px; }
-    .form-group { margin-bottom: 14px; }
-    .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #64748b; margin-bottom: 6px; display: block; }
-    .form-input, .form-select {
-      width: 100%; background: #111827; border: 1px solid #1f2937;
-      border-radius: 8px; padding: 10px 12px; font-size: 13px;
-      color: #f1f5f9; font-family: monospace; outline: none;
-      transition: border-color .2s;
+    .ranks-grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 9px; }
+    .rank-card   { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 9px; padding: 12px 16px; display: flex; align-items: center; gap: 11px; transition: transform .18s; }
+    .rank-card:hover { transform: translateY(-2px); }
+    .rank-dot    { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .rank-name   { font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    .rank-level  { font-size: 11px; color: #475569; margin-top: 2px; }
+
+    .rules-grid  { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 9px; }
+    .rule-item   { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 9px; padding: 13px 16px; display: flex; align-items: flex-start; gap: 11px; }
+    .rule-num    { width: 24px; height: 24px; border-radius: 6px; background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.18); color: #22c55e; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rule-text   { font-size: 13px; color: #64748b; line-height: 1.5; }
+    .rule-text strong { color: #cbd5e1; display: block; margin-bottom: 2px; font-size: 13px; }
+
+    /* Admin */
+    .admin-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .admin-box   { background: #0d1117; border: 1px solid #1a1f2e; border-radius: 12px; padding: 22px; }
+    .admin-box h3 { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 5px; }
+    .admin-box p  { font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.5; }
+    .fl  { display: flex; flex-direction: column; gap: 12px; }
+    .flr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .flabel { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #64748b; margin-bottom: 5px; display: block; }
+    .finput, .fsel {
+      width: 100%; background: #111827; border: 1px solid #1f2937; border-radius: 8px;
+      padding: 9px 12px; font-size: 13px; color: #f1f5f9; outline: none; transition: border-color .2s;
     }
-    .form-input:focus, .form-select:focus { border-color: #22c55e; }
-    .form-select { font-family: inherit; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .admin-msg { font-size: 13px; margin-top: 12px; padding: 10px 14px; border-radius: 8px; }
-    .admin-msg.ok  { background: rgba(34,197,94,.08); color: #4ade80; border: 1px solid rgba(34,197,94,.2); }
-    .admin-msg.err { background: rgba(239,68,68,.08); color: #f87171; border: 1px solid rgba(239,68,68,.2); }
+    .finput { font-family: monospace; }
+    .finput:focus, .fsel:focus { border-color: #22c55e; }
+    .btn-green { background: #22c55e; color: #07080d; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .18s; width: 100%; }
+    .btn-green:hover { background: #16a34a; }
+    .btn-outline { background: transparent; border: 1px solid #1f2937; border-radius: 8px; padding: 8px 14px; font-size: 12px; color: #64748b; cursor: pointer; transition: all .18s; }
+    .btn-outline:hover { border-color: #374151; color: #94a3b8; }
+    .adm-msg { font-size: 13px; margin-top: 10px; padding: 9px 13px; border-radius: 7px; display: none; }
+    .adm-msg.ok  { background: rgba(34,197,94,.08);  color: #4ade80;  border: 1px solid rgba(34,197,94,.2); }
+    .adm-msg.err { background: rgba(239,68,68,.08);  color: #f87171;  border: 1px solid rgba(239,68,68,.2); }
 
-    /* Members table */
-    .members-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .members-table th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #475569; padding: 8px 12px; border-bottom: 1px solid #1a1f2e; }
-    .members-table td { padding: 10px 12px; border-bottom: 1px solid #111827; color: #94a3b8; }
-    .members-table tr:last-child td { border-bottom: none; }
-    .members-table tr:hover td { background: rgba(255,255,255,.02); }
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; }
-    .badge-ok   { background: rgba(34,197,94,.1);  color: #4ade80;  border: 1px solid rgba(34,197,94,.2); }
-    .badge-warn { background: rgba(245,158,11,.1); color: #fbbf24; border: 1px solid rgba(245,158,11,.2); }
-    .badge-err  { background: rgba(239,68,68,.1);  color: #f87171; border: 1px solid rgba(239,68,68,.2); }
+    .mtable { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+    .mtable th { text-align: left; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #374151; padding: 7px 10px; border-bottom: 1px solid #1a1f2e; }
+    .mtable td { padding: 9px 10px; border-bottom: 1px solid #111827; color: #94a3b8; }
+    .mtable tr:last-child td { border-bottom: none; }
+    .badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px; font-size: 9px; font-weight: 700; }
+    .badge-ok  { background: rgba(34,197,94,.08); color: #4ade80; border: 1px solid rgba(34,197,94,.18); }
+    .badge-err { background: rgba(239,68,68,.08); color: #f87171; border: 1px solid rgba(239,68,68,.18); }
+    .badge-w   { background: rgba(245,158,11,.08); color: #fbbf24; border: 1px solid rgba(245,158,11,.18); }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .land-nav-links { display: none; }
-      .ip-bar { gap: 24px; padding: 18px; }
+    @media (max-width: 680px) {
+      .gate-box { padding: 28px 20px; }
       #sidebar { display: none; }
-      .dash-page { padding: 20px; }
+      .dash-page { padding: 18px; }
       .admin-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
+      .flr { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<!-- ════════════════════════════════════════════
-     VIEW 1: LANDING
-════════════════════════════════════════════ -->
-<div id="v-landing" class="view">
-  <nav class="land-nav">
-    <div class="land-logo">⚔️ Clan <span>ON</span></div>
-    <ul class="land-nav-links">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#hierarquia">Hierarquia</a></li>
-      <li><a href="#regras">Regras</a></li>
-      <li><button class="btn btn-discord" style="padding:8px 16px;font-size:13px;" onclick="loginWithDiscord()">Login com Discord</button></li>
-    </ul>
-  </nav>
+<!-- ════════════════════════════════════
+     VIEW: GATE (tela de acesso — única coisa pública)
+════════════════════════════════════ -->
+<div id="v-gate" class="view">
+  <div class="gate-logo">⚔️ Clan <span>ON</span></div>
+  <p class="gate-sub">Área exclusiva para membros · Factions Matrix</p>
 
-  <div class="hero">
-    <div class="hero-badge">Factions Matrix &nbsp;·&nbsp; Oficial</div>
-    <h1>Clan <span class="hl">ON</span></h1>
-    <p class="hero-sub">A facção ONLINE no servidor Factions Matrix. Organização, força e disciplina — sempre online.</p>
-    <div class="hero-actions">
-      <button class="btn btn-discord" onclick="loginWithDiscord()">
-        <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
-        Entrar com Discord
-      </button>
-      <a href="#sobre" class="btn btn-outline">Saiba mais</a>
+  <div class="gate-box">
+    <div class="gate-box-title">Verificar acesso</div>
+    <div class="gate-box-desc">Entre com sua conta Discord ou informe seu ID manualmente.</div>
+
+    <button class="btn-discord" onclick="loginWithDiscord()">
+      <svg width="18" height="18" viewBox="0 0 127.14 96.36" fill="currentColor">
+        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+      </svg>
+      Entrar com Discord
+    </button>
+
+    <div class="divider"><span>ou</span></div>
+
+    <div class="id-input-wrap">
+      <input class="id-input" id="manual-id" type="text" placeholder="Cole seu ID do Discord..." maxlength="20"
+             onkeydown="if(event.key==='Enter')verifyManual()" />
+      <button class="btn-verify" onclick="verifyManual()">Verificar</button>
     </div>
+    <p class="id-hint">Para ver seu ID: Discord → Configurações → Avançado → Modo desenvolvedor → clique no seu perfil → Copiar ID</p>
   </div>
+</div>
 
-  <div class="ip-bar">
-    <div class="ip-item"><div class="ip-icon">🌐</div><div><div class="ip-label">IP do Servidor</div><div class="ip-value">factionsmatrix.com</div></div></div>
-    <div class="ip-item"><div class="ip-icon">🎮</div><div><div class="ip-label">Versão</div><div class="ip-value">1.21.1</div></div></div>
-    <div class="ip-item"><div class="ip-icon">⚔️</div><div><div class="ip-label">Modo</div><div class="ip-value">Factions</div></div></div>
-    <div class="ip-item"><div class="ip-icon">📡</div><div><div class="ip-label">Status</div><div class="ip-value" style="color:#22c55e">● ONLINE</div></div></div>
-  </div>
-
-  <div id="sobre"><div class="section">
-    <div class="slabel">Quem somos</div>
-    <h2 class="stitle">Sobre o Clan ON</h2>
-    <p class="sdesc">Somos a facção ONLINE do Factions Matrix. Nosso objetivo é dominar com organização, lealdade e respeito entre os membros.</p>
-    <div class="grid4">
-      <div class="card"><div class="card-icon">🏆</div><div class="card-title">Competitivos</div><div class="card-desc">Raids, conquistas e rankings sempre em foco — com estratégia e planejamento.</div></div>
-      <div class="card"><div class="card-icon">🤝</div><div class="card-title">Organizados</div><div class="card-desc">Hierarquia clara, regras definidas. Todo recurso vai para o banco do clã.</div></div>
-      <div class="card"><div class="card-icon">🛡️</div><div class="card-title">Leais</div><div class="card-desc">Zero tolerância para traição, hack ou macro. Membros sérios apenas.</div></div>
-      <div class="card"><div class="card-icon">📈</div><div class="card-title">Em Crescimento</div><div class="card-desc">Buscamos membros comprometidos. Se quer algo sólido, esse é o lugar.</div></div>
-    </div>
-  </div></div>
-
-  <div id="hierarquia" class="section-alt"><div class="section">
-    <div class="slabel">Cargos</div>
-    <h2 class="stitle">Hierarquia do Clã</h2>
-    <p class="sdesc">Cargos conquistados com dedicação e confiança da liderança.</p>
-    <div class="ranks-grid">
-      <div class="rank-card"><div class="rank-dot" style="background:#f59e0b"></div><div><div class="rank-name">OWNER</div><div class="rank-level">Nível 1 — Máximo</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#fb923c"></div><div><div class="rank-name">SUB OWNER</div><div class="rank-level">Nível 2</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#a855f7"></div><div><div class="rank-name">CEO</div><div class="rank-level">Nível 3</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#3b82f6"></div><div><div class="rank-name">ADMIN</div><div class="rank-level">Nível 4</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#06b6d4"></div><div><div class="rank-name">MODERADOR</div><div class="rank-level">Nível 5</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#22c55e"></div><div><div class="rank-name">AJUDANTE</div><div class="rank-level">Nível 6</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#84cc16"></div><div><div class="rank-name">Líder de Divisão</div><div class="rank-level">Nível 7</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#4ade80"></div><div><div class="rank-name">Sub Líder de Divisão</div><div class="rank-level">Nível 8</div></div></div>
-      <div class="rank-card"><div class="rank-dot" style="background:#94a3b8"></div><div><div class="rank-name">APRENDIZ</div><div class="rank-level">Nível 9 — Entrada</div></div></div>
-    </div>
-  </div></div>
-
-  <div id="regras"><div class="section">
-    <div class="slabel">Normas</div>
-    <h2 class="stitle">Regras do Clã</h2>
-    <p class="sdesc">Descumprir as regras pode resultar em punições sem aviso prévio.</p>
-    <div class="rules-grid">
-      <div class="rule-item"><div class="rule-num">1</div><div class="rule-text"><strong>ON ao entrar, OFF ao sair</strong>Obrigatório sempre.</div></div>
-      <div class="rule-item"><div class="rule-num">2</div><div class="rule-text"><strong>Print na entrada e saída</strong>Mostre recursos e inventário.</div></div>
-      <div class="rule-item"><div class="rule-num">3</div><div class="rule-text"><strong>Recursos vão pro banco</strong>Nada de gastar sem autorização.</div></div>
-      <div class="rule-item"><div class="rule-num">4</div><div class="rule-text"><strong>Sem AFK</strong>Se for sair, deslogue.</div></div>
-      <div class="rule-item"><div class="rule-num">5</div><div class="rule-text"><strong>Sem Hack ou Macro</strong>Expulsão imediata + denúncia.</div></div>
-      <div class="rule-item"><div class="rule-num">6</div><div class="rule-text"><strong>Sem brigas no chat</strong>Treta vai no privado.</div></div>
-    </div>
-  </div></div>
-
-  <footer>
-    <div class="footer-logo">⚔️ <span>ONS</span></div>
-    <p class="footer-sub">Clan ON ⚊ todos as Regras devem ser levadas a sério! · Factions Matrix</p>
-  </footer>
-</div><!-- /v-landing -->
-
-<!-- ════════════════════════════════════════════
-     VIEW 2: LOADING
-════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     VIEW: LOADING
+════════════════════════════════════ -->
 <div id="v-loading" class="view">
   <div class="center-view">
-    <div class="center-card">
-      <div class="spinner"></div>
-      <p style="color:#64748b;font-size:14px;" id="loading-msg">Verificando acesso...</p>
-    </div>
+    <div class="spinner"></div>
+    <div class="load-text" id="load-msg">Verificando...</div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     VIEW 3: DENIED / ERROR
-════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     VIEW: DENIED / ERROR
+════════════════════════════════════ -->
 <div id="v-denied" class="view">
   <div class="center-view">
-    <div class="center-card">
-      <div class="rbox err" id="denied-box">
-        <div class="rbox-icon" id="denied-icon">❌</div>
-        <div class="rbox-title" id="denied-title">Acesso negado</div>
-        <div class="rbox-desc" id="denied-desc"></div>
-        <button class="btn btn-outline btn-sm" onclick="logout()">← Voltar ao início</button>
-      </div>
+    <div class="rbox err" id="denied-box">
+      <div class="rbox-icon"  id="denied-icon">❌</div>
+      <div class="rbox-title" id="denied-title">Acesso negado</div>
+      <div class="rbox-desc"  id="denied-desc"></div>
+      <button class="btn-back" onclick="goGate()">← Voltar</button>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     VIEW 4: WAITING (countdown)
-════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     VIEW: WAITING (countdown)
+════════════════════════════════════ -->
 <div id="v-waiting" class="view">
   <div class="center-view">
-    <div class="center-card">
-      <div class="rbox wait">
-        <div class="rbox-icon">⏳</div>
-        <div class="rbox-title">Período de carência</div>
-        <div class="rbox-desc">
-          Olá, <strong id="wait-name" style="color:#a5b4fc">membro</strong>!<br/>
-          Seu acesso será liberado automaticamente quando o contador chegar a zero.
-        </div>
-        <div class="countdown">
-          <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Dias</div></div>
-          <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Horas</div></div>
-          <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Min</div></div>
-          <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Seg</div></div>
-        </div>
-        <div style="margin-top:20px;">
-          <button class="btn btn-outline btn-sm" onclick="logout()">Sair</button>
-        </div>
+    <div class="rbox wait">
+      <div class="rbox-icon">⏳</div>
+      <div class="rbox-title">Período de carência</div>
+      <div class="rbox-desc">
+        Olá, <strong id="wait-name" style="color:#a5b4fc">membro</strong>!<br/>
+        Seu acesso será liberado automaticamente assim que o contador chegar a zero.
       </div>
+      <div class="countdown">
+        <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Dias</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Horas</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Seg</div></div>
+      </div>
+      <button class="btn-back" style="margin-top:18px" onclick="goGate()">← Sair</button>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     VIEW 5: DASHBOARD (FactWiki style)
-════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     VIEW: DASHBOARD (conteúdo exclusivo pós-login)
+════════════════════════════════════ -->
 <div id="v-dash" class="view" style="display:flex">
 
-  <!-- SIDEBAR -->
   <aside id="sidebar">
     <div class="sb-header">
-      <div class="sb-logo-box">
+      <div style="display:flex;align-items:center">
         <div class="sb-logo-badge">ONS</div>
         <span class="sb-logo-name">Clan ON</span>
       </div>
-      <span class="sb-gear" title="Configurações">⚙</span>
+      <span class="sb-gear">⚙</span>
     </div>
-
     <div class="sb-user">
-      <img class="sb-avatar" id="sb-avatar" src="" alt="Avatar" />
+      <img class="sb-avatar" id="sb-avatar" src="" alt="" />
       <div style="min-width:0">
         <div class="sb-username" id="sb-username">Membro</div>
         <div class="sb-status">● Acesso ativo</div>
       </div>
     </div>
-
     <nav class="sb-nav">
       <div class="sb-section">CONTEÚDO</div>
-      <div class="sb-link active" data-page="pg-inicio" onclick="navigate('pg-inicio')"><span class="sb-icon">🏠</span>Início</div>
-      <div class="sb-link" data-page="pg-regras" onclick="navigate('pg-regras')"><span class="sb-icon">📜</span>Regras</div>
-      <div class="sb-link" data-page="pg-hierarquia" onclick="navigate('pg-hierarquia')"><span class="sb-icon">👑</span>Hierarquia</div>
-
+      <div class="sb-link active" data-pg="pg-inicio"    onclick="nav('pg-inicio')"><span class="sb-icon">🏠</span>Início</div>
+      <div class="sb-link"        data-pg="pg-regras"    onclick="nav('pg-regras')"><span class="sb-icon">📜</span>Regras</div>
+      <div class="sb-link"        data-pg="pg-hierarq"   onclick="nav('pg-hierarq')"><span class="sb-icon">👑</span>Hierarquia</div>
       <div class="sb-section" style="margin-top:4px">GESTÃO</div>
-      <div class="sb-link" data-page="pg-banco" onclick="navigate('pg-banco')"><span class="sb-icon">🏦</span>Banco do Clã</div>
-      <div class="sb-link" data-page="pg-divisoes" onclick="navigate('pg-divisoes')"><span class="sb-icon">⚔️</span>Raids</div>
-
-      <div id="admin-nav-section" class="hide">
+      <div class="sb-link"        data-pg="pg-banco"     onclick="nav('pg-banco')"><span class="sb-icon">🏦</span>Banco do Clã</div>
+      <div class="sb-link"        data-pg="pg-raids"     onclick="nav('pg-raids')"><span class="sb-icon">⚔️</span>Raids</div>
+      <div id="admin-nav" style="display:none">
         <div class="sb-section" style="margin-top:4px;color:#f87171">ADMIN</div>
-        <div class="sb-link" data-page="pg-admin" onclick="navigate('pg-admin')"><span class="sb-icon">🛡️</span>Gerenciar</div>
+        <div class="sb-link" data-pg="pg-admin" onclick="nav('pg-admin')"><span class="sb-icon">🛡️</span>Gerenciar</div>
       </div>
     </nav>
-
     <div class="sb-bottom">
-      <div class="sb-logout" onclick="logout()">↩ Sair da conta</div>
+      <div class="sb-logout" onclick="goGate()">↩ Sair</div>
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main id="dash-main">
 
-    <!-- PAGE: INÍCIO -->
+    <!-- INÍCIO -->
     <div id="pg-inicio" class="dash-page">
       <div class="page-title">Bem-vindo ao ONS ⚔️</div>
-      <div class="page-sub">Aqui está tudo que você precisa saber sobre o Clan ON.</div>
-
+      <div class="page-sub">Painel exclusivo para membros do Clan ON.</div>
       <div class="welcome-card">
-        <img class="welcome-avatar" id="wc-avatar" src="" alt="Avatar" />
-        <div class="welcome-text">
-          <h2 id="wc-name">Membro</h2>
-          <p>Membro ativo do Clan ON · Factions Matrix</p>
+        <img class="wc-avatar" id="wc-av" src="" alt="" />
+        <div>
+          <div class="wc-name" id="wc-name">Membro</div>
+          <div class="wc-sub">Membro ativo · Factions Matrix</div>
           <div class="access-badge">✅ Acesso Liberado</div>
         </div>
       </div>
-
       <div class="tip-box">
-        <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Dica do dia:</strong> Lembre-se de colocar <strong>ON</strong> ao entrar no servidor e <strong>OFF</strong> ao sair! Print com recursos obrigatório.</div>
+        <div class="tip-ico">💡</div>
+        <div class="tip-txt"><strong>Dica do dia:</strong> Lembre de colocar <strong>ON</strong> ao entrar no servidor e <strong>OFF</strong> ao sair. Print com recursos obrigatório!</div>
       </div>
-
       <div class="info-row">
-        <div class="info-card"><div class="info-card-label">IP do Servidor</div><div class="info-card-value green">factionsmatrix.com</div></div>
-        <div class="info-card"><div class="info-card-label">Versão</div><div class="info-card-value">1.21.1</div></div>
-        <div class="info-card"><div class="info-card-label">Modo</div><div class="info-card-value">Factions</div></div>
-        <div class="info-card"><div class="info-card-label">Status</div><div class="info-card-value green">● ONLINE</div></div>
+        <div class="info-card"><div class="ic-label">IP do Servidor</div><div class="ic-val g">factionsmatrix.com</div></div>
+        <div class="info-card"><div class="ic-label">Versão</div><div class="ic-val">1.21.1</div></div>
+        <div class="info-card"><div class="ic-label">Modo</div><div class="ic-val">Factions</div></div>
+        <div class="info-card"><div class="ic-label">Status</div><div class="ic-val g">● ONLINE</div></div>
       </div>
-
-      <div class="slabel" style="margin-bottom:10px">Links Rápidos</div>
       <div class="qlinks">
-        <a class="qlink" href="https://factionsmatrix.com" target="_blank">🌐 Site Oficial</a>
-        <a class="qlink" href="https://discord.gg/nerdzone" target="_blank">💬 Discord NerdZone</a>
-        <a class="qlink" href="#" onclick="navigate('pg-regras');return false">📜 Regras do Clã</a>
-        <a class="qlink" href="#" onclick="navigate('pg-hierarquia');return false">👑 Hierarquia</a>
+        <div class="qlink" onclick="nav('pg-regras')">📜 Regras do Clã</div>
+        <div class="qlink" onclick="nav('pg-hierarq')">👑 Hierarquia</div>
+        <div class="qlink" onclick="nav('pg-banco')">🏦 Banco</div>
+        <div class="qlink" onclick="nav('pg-raids')">⚔️ Raids</div>
       </div>
-
-      <div class="page-divider"></div>
-      <p style="font-size:13px;color:#374151">⚠️ Este site segue todas as diretrizes do Factions Matrix e do Clan ON.</p>
     </div>
 
-    <!-- PAGE: REGRAS -->
+    <!-- REGRAS -->
     <div id="pg-regras" class="dash-page">
       <div class="page-title">📜 Regras do Clã</div>
       <div class="page-sub">Descumprir as regras pode resultar em punições sem aviso prévio.</div>
       <div class="rules-grid">
-        <div class="rule-item"><div class="rule-num">1</div><div class="rule-text"><strong>ON ao entrar, OFF ao sair (OBRIGATÓRIO)</strong>Isso mantém o clã organizado.</div></div>
+        <div class="rule-item"><div class="rule-num">1</div><div class="rule-text"><strong>ON ao entrar, OFF ao sair (obrigatório)</strong>Isso mantém o clã organizado.</div></div>
         <div class="rule-item"><div class="rule-num">2</div><div class="rule-text"><strong>Print na entrada e saída</strong>Mostre seus recursos e inventário.</div></div>
         <div class="rule-item"><div class="rule-num">3</div><div class="rule-text"><strong>Recursos vão pro banco do clã</strong>Nada vai pro bolso sem print antes.</div></div>
         <div class="rule-item"><div class="rule-num">4</div><div class="rule-text"><strong>Sem gasto sem autorização</strong>Nada de upar conta sem ok do líder.</div></div>
@@ -517,19 +411,11 @@
         <div class="rule-item"><div class="rule-num">11</div><div class="rule-text"><strong>Loot vai para o clã</strong>Todo loot direto para o banco.</div></div>
         <div class="rule-item"><div class="rule-num">12</div><div class="rule-text"><strong>Não abandone territórios</strong>Avise antes de sair do servidor.</div></div>
       </div>
-      <div class="page-divider"></div>
-      <p style="font-size:13px;color:#64748b;margin-bottom:12px">🔴 Punições</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <div class="rbox" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 18px;font-size:13px;color:#94a3b8"><strong style="color:#fca5a5;display:block">1ª vez</strong>Advertência</div>
-        <div class="rbox" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 18px;font-size:13px;color:#94a3b8"><strong style="color:#fca5a5;display:block">Reincidência</strong>Suspensão temporária</div>
-        <div class="rbox" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 18px;font-size:13px;color:#94a3b8"><strong style="color:#fca5a5;display:block">Brigas</strong>1 dia sem jogar</div>
-        <div class="rbox" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 18px;font-size:13px;color:#94a3b8"><strong style="color:#fca5a5;display:block">Hack/Roubo</strong>Expulsão imediata</div>
-      </div>
     </div>
 
-    <!-- PAGE: HIERARQUIA -->
-    <div id="pg-hierarquia" class="dash-page">
-      <div class="page-title">👑 Hierarquia do Clã</div>
+    <!-- HIERARQUIA -->
+    <div id="pg-hierarq" class="dash-page">
+      <div class="page-title">👑 Hierarquia</div>
       <div class="page-sub">Cargos conquistados com dedicação e confiança da liderança.</div>
       <div class="ranks-grid">
         <div class="rank-card"><div class="rank-dot" style="background:#f59e0b"></div><div><div class="rank-name">OWNER</div><div class="rank-level">Nível 1 — Máximo</div></div></div>
@@ -544,88 +430,83 @@
       </div>
     </div>
 
-    <!-- PAGE: BANCO -->
+    <!-- BANCO -->
     <div id="pg-banco" class="dash-page">
       <div class="page-title">🏦 Banco do Clã</div>
       <div class="page-sub">Todo recurso farmado vai ao banco antes de qualquer gasto.</div>
-      <div class="tip-box">
-        <div class="tip-icon">⚠️</div>
-        <div class="tip-text"><strong>Obrigatório:</strong> Mande o print com seus recursos ANTES de enviar qualquer item ao banco. Sem print = punição.</div>
-      </div>
+      <div class="tip-box"><div class="tip-ico">⚠️</div><div class="tip-txt"><strong>Obrigatório:</strong> Print com recursos ANTES de enviar qualquer item ao banco. Sem print = punição.</div></div>
       <div class="info-row">
-        <div class="info-card"><div class="info-card-label">Envie para</div><div class="info-card-value green">Banco do Clã ON</div></div>
-        <div class="info-card"><div class="info-card-label">Print</div><div class="info-card-value">Obrigatório</div></div>
-        <div class="info-card"><div class="info-card-label">Autorização</div><div class="info-card-value">Líder</div></div>
+        <div class="info-card"><div class="ic-label">Envie para</div><div class="ic-val g">Banco do Clã ON</div></div>
+        <div class="info-card"><div class="ic-label">Print</div><div class="ic-val">Obrigatório</div></div>
+        <div class="info-card"><div class="ic-label">Autorização</div><div class="ic-val">Líder</div></div>
       </div>
     </div>
 
-    <!-- PAGE: RAIDS -->
-    <div id="pg-divisoes" class="dash-page">
-      <div class="page-title">⚔️ Raids e Divisões</div>
+    <!-- RAIDS -->
+    <div id="pg-raids" class="dash-page">
+      <div class="page-title">⚔️ Raids</div>
       <div class="page-sub">Nenhum raid sem ordem do líder. Todo loot vai direto ao banco do clã.</div>
-      <div class="tip-box">
-        <div class="tip-icon">⚠️</div>
-        <div class="tip-text"><strong>Regra:</strong> Raids sem autorização resultam em punição imediata. Aguarde o sinal do líder antes de qualquer ataque.</div>
-      </div>
+      <div class="tip-box"><div class="tip-ico">⚠️</div><div class="tip-txt"><strong>Regra:</strong> Raids sem autorização resultam em punição imediata. Aguarde o sinal do líder.</div></div>
       <div class="info-row">
-        <div class="info-card"><div class="info-card-label">Raids</div><div class="info-card-value">Só com autorização</div></div>
-        <div class="info-card"><div class="info-card-label">Aliados</div><div class="info-card-value">Nunca atacar</div></div>
-        <div class="info-card"><div class="info-card-label">Territórios</div><div class="info-card-value">Avise antes de sair</div></div>
+        <div class="info-card"><div class="ic-label">Raids</div><div class="ic-val">Só com autorização</div></div>
+        <div class="info-card"><div class="ic-label">Aliados</div><div class="ic-val">Nunca atacar</div></div>
+        <div class="info-card"><div class="ic-label">Territórios</div><div class="ic-val">Avise antes de sair</div></div>
       </div>
     </div>
 
-    <!-- PAGE: ADMIN -->
+    <!-- ADMIN -->
     <div id="pg-admin" class="dash-page">
-      <div class="page-title">🛡️ Painel de Administração</div>
-      <div class="page-sub">Gerencie o acesso dos membros ao site do Clan ON.</div>
-
+      <div class="page-title">🛡️ Painel Admin</div>
+      <div class="page-sub">Gerencie o acesso dos membros ao site.</div>
       <div class="admin-grid">
-        <!-- Grant access form -->
+
         <div class="admin-box">
           <h3>Ajustar Acesso</h3>
-          <p>Defina o tempo de espera para um membro. "Para Sempre / Agora" libera imediatamente.</p>
-          <div class="form-group">
-            <label class="form-label">ID do Discord</label>
-            <input class="form-input" id="a-id" type="text" placeholder="123456789012345678" maxlength="20" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Nick (opcional)</label>
-            <input class="form-input" id="a-nick" type="text" placeholder="Ex: pedroeana" />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Tipo</label>
-              <select class="form-select" id="a-type" onchange="toggleDurInput()">
-                <option value="now">Agora (imediato)</option>
-                <option value="hours">Daqui a X Horas</option>
-                <option value="days">Daqui a X Dias</option>
-                <option value="months">Daqui a X Meses</option>
-                <option value="forever">Para Sempre</option>
-              </select>
+          <p>Defina quando o membro terá acesso. "Agora" ou "Para Sempre" libera imediatamente.</p>
+          <div class="fl">
+            <div>
+              <label class="flabel">ID do Discord</label>
+              <input class="finput" id="a-id" type="text" placeholder="123456789012345678" maxlength="20" />
             </div>
-            <div class="form-group" id="a-val-group" style="display:none">
-              <label class="form-label">Quantidade</label>
-              <input class="form-input" id="a-val" type="number" min="1" max="999" value="1" />
+            <div>
+              <label class="flabel">Nick (opcional)</label>
+              <input class="finput" id="a-nick" type="text" placeholder="Ex: pedroeana" style="font-family:inherit" />
             </div>
+            <div class="flr">
+              <div>
+                <label class="flabel">Tipo</label>
+                <select class="fsel" id="a-type" onchange="toggleValInput()">
+                  <option value="now">Agora (imediato)</option>
+                  <option value="hours">Daqui X Horas</option>
+                  <option value="days">Daqui X Dias</option>
+                  <option value="months">Daqui X Meses</option>
+                  <option value="forever">Para Sempre</option>
+                </select>
+              </div>
+              <div id="a-val-wrap" style="display:none">
+                <label class="flabel">Quantidade</label>
+                <input class="finput" id="a-val" type="number" min="1" max="999" value="1" style="font-family:inherit" />
+              </div>
+            </div>
+            <button class="btn-green" onclick="adminGrant()">Aplicar</button>
           </div>
-          <button class="btn btn-green btn-sm" onclick="adminGrant()" style="width:100%">Aplicar acesso</button>
-          <div id="a-msg" style="display:none" class="admin-msg"></div>
+          <div class="adm-msg" id="a-msg"></div>
         </div>
 
-        <!-- Member list -->
         <div class="admin-box">
           <h3>Membros Registrados</h3>
-          <p>Lista de todos os IDs registrados no sistema.</p>
-          <button class="btn btn-outline btn-sm" onclick="adminLoad()" style="margin-bottom:14px">↻ Carregar lista</button>
-          <div id="a-list-wrap" style="overflow-x:auto;max-height:320px;overflow-y:auto">
-            <p style="font-size:13px;color:#374151">Clique em "Carregar lista" para ver os membros.</p>
+          <p>Lista de todos os IDs que já preencheram o formulário.</p>
+          <button class="btn-outline" onclick="adminLoad()" style="margin-bottom:12px">↻ Carregar lista</button>
+          <div id="a-list" style="overflow:auto;max-height:340px">
+            <p style="font-size:13px;color:#374151">Clique em "Carregar lista".</p>
           </div>
         </div>
+
       </div>
     </div>
 
   </main>
-</div><!-- /v-dash -->
+</div>
 
 <script>
   const API         = 'https://ons-production-ef0d.up.railway.app';
@@ -635,248 +516,236 @@
 
   let discordToken = null;
   let currentUser  = null;
-  let verifyData   = null;
   let cdInterval   = null;
-  let reCheckTimer = null;
+  let recheckTimer = null;
 
   /* ── INIT ── */
-  window.addEventListener('load', init);
-
-  async function init() {
-    // Handle OAuth2 implicit flow callback
+  window.addEventListener('load', () => {
+    // OAuth2 callback via URL hash
     if (location.hash.includes('access_token=')) {
       const p = new URLSearchParams(location.hash.slice(1));
       discordToken = p.get('access_token');
       history.replaceState(null, '', location.pathname + location.search);
-      showView('v-loading');
-      document.getElementById('loading-msg').textContent = 'Autenticando com o Discord...';
-      await handleOAuth();
+      showView('v-loading', 'Autenticando com Discord...');
+      fetchDiscordUser().then(checkAccess);
       return;
     }
-
-    // Restore session from localStorage
+    // Restore session
     try {
-      const s = JSON.parse(localStorage.getItem('ons_session') || 'null');
-      if (s && s.token && s.user) {
-        discordToken  = s.token;
-        currentUser   = s.user;
-        showView('v-loading');
-        document.getElementById('loading-msg').textContent = 'Verificando acesso...';
-        await checkAccess();
+      const s = JSON.parse(localStorage.getItem('ons_s') || 'null');
+      if (s?.token && s?.user) {
+        discordToken = s.token;
+        currentUser  = s.user;
+        showView('v-loading', 'Restaurando sessão...');
+        checkAccess();
         return;
       }
-    } catch(e) { localStorage.removeItem('ons_session'); }
+    } catch(e) { localStorage.removeItem('ons_s'); }
+    showView('v-gate');
+  });
 
-    showView('v-landing');
-  }
-
+  /* ── LOGIN METHODS ── */
   function loginWithDiscord() {
-    const url = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=identify`;
-    location.href = url;
+    location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=identify`;
   }
 
-  async function handleOAuth() {
-    try {
-      const r = await fetch('https://discord.com/api/users/@me', {
-        headers: { 'Authorization': `Bearer ${discordToken}` }
-      });
-      if (!r.ok) throw new Error('Token inválido');
-      currentUser = await r.json();
-      localStorage.setItem('ons_session', JSON.stringify({ token: discordToken, user: currentUser }));
-      await checkAccess();
-    } catch(e) {
-      showDenied('err', '❌', 'Erro ao autenticar', 'Não foi possível verificar sua conta do Discord. Tente fazer login novamente.');
+  function verifyManual() {
+    const raw = document.getElementById('manual-id').value.trim();
+    if (!/^\d{17,19}$/.test(raw)) {
+      document.getElementById('manual-id').style.borderColor = '#f87171';
+      setTimeout(() => document.getElementById('manual-id').style.borderColor = '', 1500);
+      return;
     }
+    discordToken = null;
+    currentUser  = { id: raw, username: 'Membro', global_name: null, avatar: null };
+    showView('v-loading', 'Verificando acesso...');
+    checkAccess();
   }
 
+  async function fetchDiscordUser() {
+    const r = await fetch('https://discord.com/api/users/@me', {
+      headers: { 'Authorization': `Bearer ${discordToken}` }
+    });
+    if (!r.ok) throw new Error('invalid token');
+    currentUser = await r.json();
+    localStorage.setItem('ons_s', JSON.stringify({ token: discordToken, user: currentUser }));
+  }
+
+  /* ── ACCESS CHECK ── */
   async function checkAccess() {
     try {
       const r = await fetch(`${API}/verify/${currentUser.id}`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      verifyData = await r.json();
+      const d = await r.json();
 
-      if (!verifyData.registered) {
-        showDenied('err', '📝', 'Não registrado',
-          `Olá, ${currentUser.global_name || currentUser.username}! Você não preencheu o formulário de inscrição do Clan ON. Preencha e tente novamente.`);
+      if (!d.registered) {
+        denied('err', '📝', 'Não registrado',
+          'Você não preencheu o formulário de inscrição do Clan ON. Preencha o formulário e aguarde a confirmação.');
         return;
       }
-      if (!verifyData.member) {
-        showDenied('warn', '🚫', 'Fora do servidor',
-          'Você saiu do servidor Discord do Clan ON. Entre no servidor para reativar seu acesso.');
+      if (!d.member) {
+        denied('warn', '🚫', 'Fora do servidor',
+          'Você não está no servidor Discord do Clan ON. Entre no servidor para ter acesso a esta área.');
         return;
       }
 
-      const from  = new Date(verifyData.registered_at);
-      const until = new Date(from.getTime() + 7 * 24 * 60 * 60 * 1000);
-
-      if (new Date() >= until) {
-        showDashboard();
+      const from  = new Date(d.registered_at);
+      const until = new Date(from.getTime() + 7 * 86400000);
+      if (Date.now() >= until.getTime()) {
+        showDash();
       } else {
-        showWaiting(until);
+        showWait(until);
       }
     } catch(e) {
-      showDenied('err', '⚠️', 'Erro de conexão',
-        'Não foi possível conectar ao servidor do bot. Tente novamente em instantes.');
+      denied('err', '⚠️', 'Erro de conexão',
+        'Não foi possível conectar ao servidor. Tente novamente em instantes.');
     }
   }
 
   /* ── VIEWS ── */
-  function showView(id) {
-    document.querySelectorAll('.view').forEach(v => { v.style.display = 'none'; });
+  function showView(id, msg) {
+    document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
     const el = document.getElementById(id);
-    el.style.display = (id === 'v-dash') ? 'flex' : 'block';
+    el.style.display = (id === 'v-dash') ? 'flex' : 'flex';
+    if (id === 'v-loading' && msg) document.getElementById('load-msg').textContent = msg;
   }
 
-  function showDenied(type, icon, title, desc) {
-    document.getElementById('denied-box').className = `rbox ${type}`;
-    document.getElementById('denied-icon').textContent = icon;
+  function denied(cls, icon, title, desc) {
+    document.getElementById('denied-box').className = `rbox ${cls}`;
+    document.getElementById('denied-icon').textContent  = icon;
     document.getElementById('denied-title').textContent = title;
-    document.getElementById('denied-desc').textContent = desc;
+    document.getElementById('denied-desc').textContent  = desc;
     showView('v-denied');
   }
 
-  function showWaiting(until) {
+  function showWait(until) {
     showView('v-waiting');
-    const name = currentUser ? (currentUser.global_name || currentUser.username) : 'membro';
+    const name = currentUser.global_name || currentUser.username;
     document.getElementById('wait-name').textContent = name;
     if (cdInterval) clearInterval(cdInterval);
-    function tick() {
-      const diff = until - new Date();
-      if (diff <= 0) { clearInterval(cdInterval); showDashboard(); return; }
+    const tick = () => {
+      const d = until - Date.now();
+      if (d <= 0) { clearInterval(cdInterval); showDash(); return; }
       const pad = n => String(n).padStart(2, '0');
-      document.getElementById('cd-d').textContent = pad(Math.floor(diff / 86400000));
-      document.getElementById('cd-h').textContent = pad(Math.floor(diff % 86400000 / 3600000));
-      document.getElementById('cd-m').textContent = pad(Math.floor(diff % 3600000 / 60000));
-      document.getElementById('cd-s').textContent = pad(Math.floor(diff % 60000 / 1000));
-    }
-    tick();
-    cdInterval = setInterval(tick, 1000);
+      document.getElementById('cd-d').textContent = pad(Math.floor(d / 86400000));
+      document.getElementById('cd-h').textContent = pad(Math.floor(d % 86400000 / 3600000));
+      document.getElementById('cd-m').textContent = pad(Math.floor(d % 3600000 / 60000));
+      document.getElementById('cd-s').textContent = pad(Math.floor(d % 60000 / 1000));
+    };
+    tick(); cdInterval = setInterval(tick, 1000);
   }
 
-  function showDashboard() {
+  function showDash() {
     if (cdInterval) { clearInterval(cdInterval); cdInterval = null; }
-
     const name   = currentUser.global_name || currentUser.username;
     const avatar = currentUser.avatar
       ? `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png?size=128`
-      : `https://cdn.discordapp.com/embed/avatars/${(BigInt(currentUser.id) >> 22n) % 6n}.png`;
+      : `https://cdn.discordapp.com/embed/avatars/0.png`;
 
     document.getElementById('sb-username').textContent = name;
-    document.getElementById('sb-avatar').src    = avatar;
+    document.getElementById('sb-avatar').src = avatar;
     document.getElementById('wc-name').textContent = `Olá, ${name}! 👋`;
-    document.getElementById('wc-avatar').src    = avatar;
+    document.getElementById('wc-av').src = avatar;
 
     if (ADMIN_IDS.includes(currentUser.id)) {
-      document.getElementById('admin-nav-section').classList.remove('hide');
+      document.getElementById('admin-nav').style.display = 'block';
     }
-
     showView('v-dash');
-    navigate('pg-inicio');
+    nav('pg-inicio');
 
-    // Re-verify every 60 seconds — kick out if user left server
-    if (reCheckTimer) clearInterval(reCheckTimer);
-    reCheckTimer = setInterval(async () => {
+    // Recheck every 60s — revoke if user left server
+    if (recheckTimer) clearInterval(recheckTimer);
+    recheckTimer = setInterval(async () => {
       try {
         const r = await fetch(`${API}/verify/${currentUser.id}`);
         if (!r.ok) return;
         const d = await r.json();
         if (!d.member) {
-          clearInterval(reCheckTimer);
-          showDenied('warn', '🚫', 'Acesso bloqueado',
-            'Você saiu do servidor Discord do Clan ON. Acesso revogado automaticamente.');
+          clearInterval(recheckTimer);
+          denied('warn', '🚫', 'Acesso revogado',
+            'Você saiu do servidor Discord do Clan ON. Seu acesso foi bloqueado automaticamente.');
         }
       } catch(e) {}
     }, 60000);
   }
 
-  function navigate(page) {
-    document.querySelectorAll('.dash-page').forEach(p => { p.style.display = 'none'; });
-    document.getElementById(page).style.display = 'block';
-    document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
-    document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+  function goGate() {
+    if (cdInterval)   clearInterval(cdInterval);
+    if (recheckTimer) clearInterval(recheckTimer);
+    discordToken = null; currentUser = null;
+    localStorage.removeItem('ons_s');
+    showView('v-gate');
   }
 
-  function logout() {
-    if (cdInterval)   clearInterval(cdInterval);
-    if (reCheckTimer) clearInterval(reCheckTimer);
-    localStorage.removeItem('ons_session');
-    discordToken = null; currentUser = null; verifyData = null;
-    showView('v-landing');
+  /* ── NAVIGATION ── */
+  function nav(pg) {
+    document.querySelectorAll('.dash-page').forEach(p => p.style.display = 'none');
+    document.getElementById(pg).style.display = 'block';
+    document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+    document.querySelector(`[data-pg="${pg}"]`)?.classList.add('active');
   }
 
   /* ── ADMIN ── */
-  function toggleDurInput() {
+  function toggleValInput() {
     const t = document.getElementById('a-type').value;
-    const show = (t === 'hours' || t === 'days' || t === 'months');
-    document.getElementById('a-val-group').style.display = show ? 'block' : 'none';
+    document.getElementById('a-val-wrap').style.display =
+      (t === 'hours' || t === 'days' || t === 'months') ? 'block' : 'none';
   }
 
   async function adminGrant() {
-    const id    = document.getElementById('a-id').value.trim();
-    const nick  = document.getElementById('a-nick').value.trim() || `ID ${id}`;
-    const type  = document.getElementById('a-type').value;
-    const val   = parseInt(document.getElementById('a-val').value || '0', 10);
-    const msgEl = document.getElementById('a-msg');
+    const id   = document.getElementById('a-id').value.trim();
+    const nick = document.getElementById('a-nick').value.trim() || `ID ${id}`;
+    const type = document.getElementById('a-type').value;
+    const val  = parseInt(document.getElementById('a-val').value || '1', 10);
 
-    if (!id || !/^\d{17,19}$/.test(id)) {
-      setAdminMsg('err', '❌ ID inválido (deve ter 17-19 dígitos).');
-      return;
-    }
+    if (!/^\d{17,19}$/.test(id)) { adMsg('err', '❌ ID inválido.'); return; }
 
-    const now      = Date.now();
-    const sevenMs  = 7 * 24 * 60 * 60 * 1000;
-    let registeredAt;
-
+    const sevenMs = 7 * 86400000;
+    let regAt;
     if (type === 'now' || type === 'forever') {
-      registeredAt = new Date(now - sevenMs - 1000).toISOString();
+      regAt = new Date(Date.now() - sevenMs - 1000).toISOString();
     } else {
-      let waitMs = 0;
-      if (type === 'hours')  waitMs = val * 3600000;
-      if (type === 'days')   waitMs = val * 86400000;
-      if (type === 'months') waitMs = val * 30 * 86400000;
-      registeredAt = new Date(now - sevenMs + waitMs).toISOString();
+      let wait = 0;
+      if (type === 'hours')  wait = val * 3600000;
+      if (type === 'days')   wait = val * 86400000;
+      if (type === 'months') wait = val * 30 * 86400000;
+      regAt = new Date(Date.now() - sevenMs + wait).toISOString();
     }
 
     try {
       const r = await fetch(`${API}/admin/grant`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ discord_token: discordToken, discord_id: id, nick, registered_at: registeredAt })
+        body: JSON.stringify({ discord_token: discordToken, discord_id: id, nick, registered_at: regAt })
       });
       const d = await r.json();
-      if (r.ok) setAdminMsg('ok', `✅ Acesso ajustado para ${nick} (${id})!`);
-      else      setAdminMsg('err', `❌ ${d.error || 'Erro desconhecido'}`);
-    } catch(e) {
-      setAdminMsg('err', '❌ Erro de conexão com o bot.');
-    }
+      if (r.ok) adMsg('ok', `✅ Acesso ajustado para ${nick} (${id})!`);
+      else      adMsg('err', `❌ ${d.error || 'Erro desconhecido'}`);
+    } catch(e) { adMsg('err', '❌ Erro de conexão.'); }
   }
 
   async function adminLoad() {
-    const wrap = document.getElementById('a-list-wrap');
-    wrap.innerHTML = '<p style="font-size:13px;color:#475569">Carregando...</p>';
+    const wrap = document.getElementById('a-list');
+    wrap.innerHTML = '<p style="font-size:12px;color:#475569">Carregando...</p>';
     try {
       const r = await fetch(`${API}/admin/list?token=${discordToken}`);
-      if (!r.ok) { wrap.innerHTML = '<p style="font-size:13px;color:#f87171">Erro ao carregar (não autorizado?).</p>'; return; }
+      if (!r.ok) { wrap.innerHTML = '<p style="font-size:12px;color:#f87171">Não autorizado.</p>'; return; }
       const list = await r.json();
-      if (!list.length) { wrap.innerHTML = '<p style="font-size:13px;color:#374151">Nenhum registro ainda.</p>'; return; }
-      let rows = list.map(m => {
-        const at   = m.registered_at ? new Date(m.registered_at).toLocaleDateString('pt-BR') : '—';
-        const st   = m.member ? '<span class="badge badge-ok">● ativo</span>' : '<span class="badge badge-err">● fora</span>';
-        const flag = m.manual_grant ? '<span class="badge badge-warn">manual</span>' : '';
-        return `<tr><td style="color:#f1f5f9;font-weight:600">${m.nick}</td><td style="font-family:monospace;font-size:11px">${m.discord_id}</td><td>${at}</td><td>${st} ${flag}</td></tr>`;
+      if (!list.length) { wrap.innerHTML = '<p style="font-size:12px;color:#374151">Nenhum registro.</p>'; return; }
+      const rows = list.map(m => {
+        const dt  = m.registered_at ? new Date(m.registered_at).toLocaleDateString('pt-BR') : '—';
+        const st  = m.member ? '<span class="badge badge-ok">ativo</span>' : '<span class="badge badge-err">fora</span>';
+        const fl  = m.manual_grant ? '<span class="badge badge-w">manual</span>' : '';
+        return `<tr><td style="color:#f1f5f9;font-weight:600">${m.nick}</td><td style="font-family:monospace;font-size:10px">${m.discord_id}</td><td>${dt}</td><td>${st}${fl}</td></tr>`;
       }).join('');
-      wrap.innerHTML = `<table class="members-table"><thead><tr><th>Nick</th><th>ID</th><th>Data</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
-    } catch(e) {
-      wrap.innerHTML = '<p style="font-size:13px;color:#f87171">Erro de conexão.</p>';
-    }
+      wrap.innerHTML = `<table class="mtable"><thead><tr><th>Nick</th><th>ID</th><th>Data</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } catch(e) { wrap.innerHTML = '<p style="font-size:12px;color:#f87171">Erro de conexão.</p>'; }
   }
 
-  function setAdminMsg(type, text) {
+  function adMsg(t, txt) {
     const el = document.getElementById('a-msg');
-    el.className = `admin-msg ${type}`;
-    el.textContent = text;
-    el.style.display = 'block';
-    setTimeout(() => { el.style.display = 'none'; }, 5000);
+    el.className = `adm-msg ${t}`; el.textContent = txt; el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 5000);
   }
 </script>
 </body>
