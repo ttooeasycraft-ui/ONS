@@ -45,6 +45,22 @@ def _save_registrations() -> None:
         json.dump(form_registrations, f, ensure_ascii=False, indent=2)
 
 
+def _auto_register_admins() -> None:
+    """Garante que IDs de admin estão sempre registrados, mesmo após restart sem dados."""
+    changed = False
+    for admin_id in ADMIN_IDS:
+        sid = str(admin_id)
+        if sid not in form_registrations:
+            form_registrations[sid] = {
+                "nick": f"Admin",
+                "registered_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            }
+            print(f"[AUTO] Admin {sid} auto-registrado.")
+            changed = True
+    if changed:
+        _save_registrations()
+
+
 def _verify_discord_token(token: str) -> str | None:
     """Verifica um token OAuth2 do Discord e retorna o user ID se válido."""
     req = urllib.request.Request(
@@ -727,6 +743,21 @@ async def handle_verify(request: web.Request) -> web.Response:
 
     reg = form_registrations[discord_id]
 
+    # Admins têm acesso garantido independente do cache do guild
+    try:
+        if int(discord_id) in ADMIN_IDS:
+            return web.json_response(
+                {
+                    "registered": True,
+                    "member": True,
+                    "nick": reg.get("nick", "Admin"),
+                    "registered_at": reg.get("registered_at", ""),
+                },
+                headers=CORS_HEADERS,
+            )
+    except (ValueError, TypeError):
+        pass
+
     # Verifica se ainda está no servidor
     guild = bot.get_guild(GUILD_ID)
     is_member = False
@@ -833,6 +864,8 @@ async def _main() -> None:
 
     # Carrega inscrições salvas do disco
     _load_registrations()
+    # Garante que admins sempre têm acesso mesmo após restart sem dados
+    _auto_register_admins()
 
     app = web.Application()
     app.router.add_post("/webhook/forms", handle_forms_webhook)
